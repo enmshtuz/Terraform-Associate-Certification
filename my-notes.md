@@ -65,6 +65,7 @@ Here, `cloud` is the provider's local name, while the `mycloud_` resource and da
 # Dependency Lock File
 
 - It belongs to the configuration as a whole, not to individual child modules.
+- The lock file pins Terraform provider versions, not module versions.
 
 > [!WARNING]
 > Do not hand-edit it. Manual edits may be lost, and hashes must match.
