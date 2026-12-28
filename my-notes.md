@@ -55,14 +55,11 @@ Here, `cloud` is the provider's local name, while the `mycloud_` resource and da
 # Terraform Working Directory and Dependency Lock File
 
 - `.terraform/` is Terraform's local working directory. It stores downloaded provider plugins and modules, backend information, and other local initialization data. Add `.terraform/` to `.gitignore` because this directory is generated locally and should not be committed.
-- Terraform can reuse a shared provider plugin cache across configurations. Set `TF_PLUGIN_CACHE_DIR` to a directory that Terraform may use to store downloaded provider packages, for example:
-
-  ```bash
-  export TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
-  mkdir -p "$TF_PLUGIN_CACHE_DIR"
-  ```
+- Terraform can reuse a shared provider plugin cache in a shared directory across configurations.
 
   This avoids downloading and storing the same provider installation files separately for every configuration.
 
 - `.terraform.lock.hcl` is Terraform's dependency lock file. It should be committed to Git so collaborators and automation use the same provider selections and package checksums.
-- The lock file records provider source addresses and version selections, the provider's package checksums, and hashes for supported operating system and architecture combinations. It lets Terraform verify that the provider package is authentic and unchanged. It does not store Terraform state or resource values.
+- The lock file records provider source addresses and version selections.
+
+
