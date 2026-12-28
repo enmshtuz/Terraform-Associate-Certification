@@ -67,6 +67,11 @@ Here, `cloud` is the provider's local name, while the `mycloud_` resource and da
 - It belongs to the configuration as a whole, not to individual child modules.
 - The lock file pins Terraform provider versions, not module versions.
 
+## Lock File Checksums
+
+- `terraform providers lock` — updates provider checksum information in the lock file.
+- `terraform providers lock -platform=linux_amd64` — records checksums for the specified platform.
+
 > [!WARNING]
 > Do not hand-edit it. Manual edits may be lost, and hashes must match.
 
