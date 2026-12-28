@@ -1,27 +1,53 @@
-Terraform use cases 
+# Terraform Use Cases
 
-1. Multi-Cloud Deployment
-2. Application Infrastructure Deployment, Scaling, and Monitoring Tools OR N-layered infra deployment
-3. Self-Service Clusters
-4. Policy Compliance and Management ( Sentinel policy-as-code )
-5. PaaS Application Setup ( Heroku )
-6. Software Defined Networking
-7. Kubernetes
-8. Parallel Environments
-9. Software Demos
+1. **Multi-cloud deployments**
+2. **Application infrastructure** — deploy, scale, and monitor infrastructure, including N-layer architectures.
+3. **Self-service clusters**
+4. **Policy compliance and management** — for example, policy as code with Sentinel.
+5. **PaaS application setup** — for example, Heroku.
+6. **Software-defined networking**
+7. **Kubernetes**
+8. **Parallel environments**
+9. **Software demos**
 
+# Terraform Core vs. Providers
 
-Provider vs Core
+## Terraform Core
 
-Graphs, plans, state -> Core
+Core builds the dependency graph, creates plans, and manages state.
 
-Provider authenticates to the platform. Maps Terraform's lifecycle into platform's API, deciding what forces change vs replacement
-Provider does NOT hold state, plan changes, order operations
+## Providers
 
+A provider authenticates to a platform and translates Terraform's resource lifecycle operations into that platform's API. Its schema and implementation define how configuration changes are handled, including when a change requires replacing a resource.
 
-Three registry tiers
+Providers do **not** manage Terraform state, create plans, or determine the order of operations; those are Core responsibilities.
 
-1. Official
-2. Partner - An third-party from Hashicorp's TPP ( Technology Partner Program ) - verified publisher
-3. Community - unverified publisher
+# Provider Registry Tiers
 
+1. **Official** — published by HashiCorp.
+2. **Partner** — published by a verified HashiCorp Technology Partner Program (TPP) partner.
+3. **Community** — published by an unverified publisher.
+
+# Custom Provider Local Names
+
+The local name assigned to a provider in `required_providers` is used to refer to that provider in Terraform configuration. Resource and data source type names conventionally imply a provider based on their prefix. If a provider's local name differs from the type-name prefix, use the `provider` meta-argument to select the intended provider.
+
+```hcl
+terraform {
+  required_providers {
+    cloud = {
+      source = "example/mycloud"
+    }
+  }
+}
+
+data "mycloud_account" "example" {
+  provider = cloud
+}
+
+resource "mycloud_instance" "example" {
+  provider = cloud
+}
+```
+
+Here, `cloud` is the provider's local name, while the `mycloud_` resource and data source prefixes would conventionally imply a provider named `mycloud`. The explicit `provider = cloud` selects the declared provider.
