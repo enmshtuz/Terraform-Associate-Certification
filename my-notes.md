@@ -69,6 +69,10 @@ Here, `cloud` is the provider's local name, while the `mycloud_` resource and da
 > [!WARNING]
 > Do not hand-edit it. Manual edits may be lost, and hashes must match.
 
+> **ON THE EXAM**
+>
+> Both version and constraints are recorded, so you can see the decision and the rule that produced it side by side.
+
 # Versioning for Terraform and Providers
 
 - **Root module** — set both maximum and minimum versions.
