@@ -14,6 +14,7 @@ Terraform use cases
 Provider vs Core
 
 Graphs, plans, state -> Core
+
 Provider authenticates to the platform. Maps Terraform's lifecycle into platform's API, deciding what forces change vs replacement
 Provider does NOT hold state, plan changes, order operations
 
