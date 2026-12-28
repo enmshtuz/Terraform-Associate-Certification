@@ -62,6 +62,13 @@ Here, `cloud` is the provider's local name, while the `mycloud_` resource and da
 - `.terraform.lock.hcl` is Terraform's dependency lock file. It should be committed to Git so collaborators and automation use the same provider selections and package checksums.
 - The lock file records provider source addresses and version selections.
 
+# Dependency Lock File
+
+- It belongs to the configuration as a whole, not to individual child modules.
+
+> [!WARNING]
+> Do not hand-edit it. Manual edits may be lost, and hashes must match.
+
 # Versioning for Terraform and Providers
 
 - **Root module** — set both maximum and minimum versions.
