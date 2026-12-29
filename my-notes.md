@@ -84,3 +84,24 @@ Here, `cloud` is the provider's local name, while the `mycloud_` resource and da
 - **Root module** — set both maximum and minimum versions.
 - **Child module** — set a minimum version and avoid upper bounds that unnecessarily restrict consumers.
 - Terraform combines all applicable restrictions and selects the highest version allowed by those constraints.
+
+# Three Things Called Refresh
+
+| What you write | What it does |
+| --- | --- |
+| Default plan or `apply` | Refreshes every resource, then compares against configuration |
+| `-refresh=false` | Skips the query. Plans from cached attributes, which may be stale |
+| `plan -refresh-only` | Compares state against reality only. Proposes no infrastructure changes |
+| `apply -refresh-only` | Writes those findings into state, after you approve them |
+| `terraform refresh` | Deprecated since 0.15.4. Updates state with no preview and no prompt |
+
+# The Init Flags Worth Knowing
+
+| Flag | What it does |
+| --- | --- |
+| `-upgrade` | Re-resolve providers and modules against current constraints, ignoring the lock |
+| `-reconfigure` | Reinitialise the backend, discarding existing configuration. No state migration |
+| `-migrate-state` | Reinitialise the backend and offer to copy existing state across |
+| `-backend-config=...` | Supply backend settings from a file or key-value pair at init time |
+| `-input=false` | Never prompt. Essential in automation, where there is nobody to answer |
+| `-get=false` | Skip module installation. Rarely useful outside constrained environments |
