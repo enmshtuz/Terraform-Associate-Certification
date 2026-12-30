@@ -139,3 +139,5 @@ Shows plan and state files in a human-readable format.
 # Terraform `console`
 
 An interactive prompt for evaluating expressions against the configuration and state.
+
+- Reads state, so it can evaluate expressions against real values rather than hypothetical ones.
