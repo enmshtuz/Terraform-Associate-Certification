@@ -85,6 +85,10 @@ Here, `cloud` is the provider's local name, while the `mycloud_` resource and da
 - **Child module** — set a minimum version and avoid upper bounds that unnecessarily restrict consumers.
 - Terraform combines all applicable restrictions and selects the highest version allowed by those constraints.
 
+# State File
+
+Reading raw state file is not supported, the format is internal and may change.
+
 # Three Things Called Refresh
 
 | What you write | What it does |
