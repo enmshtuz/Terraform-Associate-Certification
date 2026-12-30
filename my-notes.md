@@ -135,3 +135,7 @@ Run `terraform init -backend=false` first to initialize the working directory an
 Shows plan and state files in a human-readable format.
 
 - `terraform show -json` outputs the plan or state file in JSON format.
+
+# Terraform `console`
+
+An interactive prompt for evaluating expressions against the configuration and state.
