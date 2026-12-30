@@ -128,3 +128,7 @@ Run `terraform init -backend=false` first to initialize the working directory an
 - **Does not need:** variable values, external APIs, or remote backend state.
 - Checks attribute names and value types for resources and modules.
 - Checks references that cannot be resolved, including invalid references, missing required arguments, and incompatible argument values.
+
+# Terraform `show`
+
+Shows plan and state files in a human-readable format.
