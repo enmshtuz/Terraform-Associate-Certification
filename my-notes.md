@@ -128,7 +128,10 @@ Run `terraform init -backend=false` first to initialize the working directory an
 - **Does not need:** variable values, external APIs, or remote backend state.
 - Checks attribute names and value types for resources and modules.
 - Checks references that cannot be resolved, including invalid references, missing required arguments, and incompatible argument values.
+- `terraform validate -json` outputs the validation result in JSON format.
 
 # Terraform `show`
 
 Shows plan and state files in a human-readable format.
+
+- `terraform show -json` outputs the plan or state file in JSON format.
