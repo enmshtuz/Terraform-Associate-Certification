@@ -119,3 +119,12 @@ Reading raw state file is not supported, the format is internal and may change.
 | `-recursive` | Process subdirectories too. Off by default |
 | `-list=false` | Suppress the list of filenames that were or would be changed |
 | `-write=false` | Do not overwrite files. Implied by `-check` |
+
+# Terraform `validate`
+
+Run `terraform init -backend=false` first to initialize the working directory and install providers and modules locally. Terraform also needs access to provider and module schemas during validation.
+
+- **Needs:** initialized working directory with providers and modules.
+- **Does not need:** variable values, external APIs, or remote backend state.
+- Checks attribute names and value types for resources and modules.
+- Checks references that cannot be resolved, including invalid references, missing required arguments, and incompatible argument values.
