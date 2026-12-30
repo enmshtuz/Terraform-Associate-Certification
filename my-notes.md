@@ -109,3 +109,13 @@ Reading raw state file is not supported, the format is internal and may change.
 | `-backend-config=...` | Supply backend settings from a file or key-value pair at init time |
 | `-input=false` | Never prompt. Essential in automation, where there is nobody to answer |
 | `-get=false` | Skip module installation. Rarely useful outside constrained environments |
+
+# Terraform `fmt` Options
+
+| Option | Effect |
+| --- | --- |
+| `-check` | Do not write. Exit non-zero if any file needs formatting |
+| `-diff` | Show what would change, as a diff |
+| `-recursive` | Process subdirectories too. Off by default |
+| `-list=false` | Suppress the list of filenames that were or would be changed |
+| `-write=false` | Do not overwrite files. Implied by `-check` |
