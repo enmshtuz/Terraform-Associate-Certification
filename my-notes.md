@@ -125,7 +125,7 @@ Reading raw state file is not supported, the format is internal and may change.
 Run `terraform init -backend=false` first to initialize the working directory and install providers and modules locally. Terraform also needs access to provider and module schemas during validation.
 
 - **Needs:** initialized working directory with providers and modules.
-- **Does not need:** variable values, external APIs, or remote backend state.
+- **Does not need:** variable values, external APIs, state and remote backend state.
 - Checks attribute names and value types for resources and modules.
 - Checks references that cannot be resolved, including invalid references, missing required arguments, and incompatible argument values.
 - `terraform validate -json` outputs the validation result in JSON format.
